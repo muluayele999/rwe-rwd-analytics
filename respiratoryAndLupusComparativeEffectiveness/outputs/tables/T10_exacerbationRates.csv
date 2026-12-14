@@ -1,0 +1,5 @@
+outcome,analysis,annualRateTreated,annualRateComparator,Rate ratio (95% CI)
+Moderate or severe exacerbations,Unadjusted,0.973,0.662,"1.47 (1.39, 1.56)"
+Severe exacerbations,Unadjusted,0.319,0.175,"1.82 (1.64, 2.01)"
+Moderate or severe exacerbations,IPTW (primary),0.77,0.807,"0.95 (0.90, 1.02)"
+Severe exacerbations,IPTW (primary),0.229,0.235,"0.98 (0.87, 1.09)"

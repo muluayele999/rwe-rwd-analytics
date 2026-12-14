@@ -1,0 +1,19 @@
+Covariate,"Mean or proportion, Single-inhaler triple","Mean or proportion, LAMA/LABA",SMD unweighted,SMD after IPTW
+age,67.495,67.592,-0.011,0.003
+female,0.473,0.486,-0.027,-0.001
+baselineModerateExacerbations,0.752,0.359,0.493,0.05
+baselineSevereExacerbations,0.38,0.129,0.42,0.06
+heartFailure,0.176,0.12,0.158,0.013
+diabetes,0.256,0.25,0.013,-0.0
+depression,0.2,0.202,-0.004,0.001
+asthma,0.131,0.126,0.017,-0.002
+eosinophilHigh,0.169,0.106,0.183,0.014
+eosinophilMissing,0.46,0.448,0.025,0.004
+homeOxygen,0.242,0.112,0.347,0.036
+spirometry,0.513,0.518,-0.009,0.001
+pulmonologyVisits,2.309,1.287,0.484,0.069
+rescueInhalerFills,3.69,2.277,0.495,0.064
+logBaselineMedicalCost,8.287,7.728,0.584,0.048
+smokingNotesCurrent,0.339,0.231,0.24,0.012
+smokingNotesFormer,0.308,0.391,-0.176,-0.013
+smokingNotesUnknown,0.285,0.292,-0.015,0.002

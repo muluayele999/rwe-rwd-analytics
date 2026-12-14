@@ -1,0 +1,10 @@
+Measure,Value
+Investigational + / comparator +,123
+Investigational + / comparator -,54
+Investigational - / comparator +,17
+Investigational - / comparator -,737
+Total evaluable by both assays,931
+"Positive percent agreement, % (95% CI)","87.9 (81.4, 92.3)"
+"Negative percent agreement, % (95% CI)","93.2 (91.2, 94.7)"
+"Overall percent agreement, % (95% CI)","92.4 (90.5, 93.9)"
+Cohen's kappa (95% CI),"0.731 (0.671, 0.791)"

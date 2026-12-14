@@ -1,0 +1,6 @@
+tflId,column,cellsSuppressed,reason
+T03,testPositive,2,count below 11
+T06,events,91,count below 11
+T10,persons,7,count below 11
+T10,persons,2,complementary suppression to protect a hidden cell
+T12,events,1,count below 11

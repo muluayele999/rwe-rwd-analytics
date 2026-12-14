@@ -1,0 +1,121 @@
+Phenotype,Source,Year,New cases,Person-years,"Rate per 100,000 PY (95% CI)"
+Amyotrophic lateral sclerosis,All sources,2019,11,"31,731","34.67 (17.31, 62.03)"
+Amyotrophic lateral sclerosis,All sources,2020,17,"40,679","41.79 (24.34, 66.91)"
+Amyotrophic lateral sclerosis,All sources,2021,12,"47,740","25.14 (12.99, 43.91)"
+Amyotrophic lateral sclerosis,All sources,2022,<11,"53,674",suppressed
+Amyotrophic lateral sclerosis,All sources,2023,<11,"58,290",suppressed
+Amyotrophic lateral sclerosis,All sources,2024,<11,"57,178",suppressed
+Amyotrophic lateral sclerosis,Komodo-style open claims,2019,<11,"6,363",suppressed
+Amyotrophic lateral sclerosis,Komodo-style open claims,2020,<11,"8,254",suppressed
+Amyotrophic lateral sclerosis,Komodo-style open claims,2021,<11,"9,756",suppressed
+Amyotrophic lateral sclerosis,Komodo-style open claims,2022,<11,"11,025",suppressed
+Amyotrophic lateral sclerosis,Komodo-style open claims,2023,<11,"12,133",suppressed
+Amyotrophic lateral sclerosis,Komodo-style open claims,2024,<11,"9,732",suppressed
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,2019,<11,"11,699",suppressed
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,2020,<11,"15,087",suppressed
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,2021,<11,"17,834",suppressed
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,2022,<11,"20,078",suppressed
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,2023,<11,"21,650",suppressed
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,2024,<11,"22,281",suppressed
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,2019,<11,"13,670",suppressed
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,2020,<11,"17,338",suppressed
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,2021,<11,"20,150",suppressed
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,2022,<11,"22,571",suppressed
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,2023,<11,"24,508",suppressed
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,2024,<11,"25,165",suppressed
+Dravet syndrome,All sources,2019,13,"41,927","31.01 (16.51, 53.02)"
+Dravet syndrome,All sources,2020,22,"53,546","41.09 (25.75, 62.21)"
+Dravet syndrome,All sources,2021,17,"62,811","27.07 (15.77, 43.33)"
+Dravet syndrome,All sources,2022,15,"70,622","21.24 (11.89, 35.03)"
+Dravet syndrome,All sources,2023,28,"76,758","36.48 (24.24, 52.72)"
+Dravet syndrome,All sources,2024,21,"75,682","27.75 (17.18, 42.42)"
+Dravet syndrome,Komodo-style open claims,2019,<11,"8,107",suppressed
+Dravet syndrome,Komodo-style open claims,2020,<11,"10,517",suppressed
+Dravet syndrome,Komodo-style open claims,2021,<11,"12,427",suppressed
+Dravet syndrome,Komodo-style open claims,2022,<11,"14,043",suppressed
+Dravet syndrome,Komodo-style open claims,2023,<11,"15,507",suppressed
+Dravet syndrome,Komodo-style open claims,2024,<11,"12,522",suppressed
+Dravet syndrome,MarketScan-style closed claims,2019,<11,"16,666",suppressed
+Dravet syndrome,MarketScan-style closed claims,2020,<11,"21,304",suppressed
+Dravet syndrome,MarketScan-style closed claims,2021,<11,"25,092",suppressed
+Dravet syndrome,MarketScan-style closed claims,2022,<11,"28,235",suppressed
+Dravet syndrome,MarketScan-style closed claims,2023,12,"30,429","39.44 (20.38, 68.89)"
+Dravet syndrome,MarketScan-style closed claims,2024,<11,"31,445",suppressed
+Dravet syndrome,Optum-style closed claims with labs,2019,<11,"17,155",suppressed
+Dravet syndrome,Optum-style closed claims with labs,2020,<11,"21,724",suppressed
+Dravet syndrome,Optum-style closed claims with labs,2021,<11,"25,292",suppressed
+Dravet syndrome,Optum-style closed claims with labs,2022,<11,"28,345",suppressed
+Dravet syndrome,Optum-style closed claims with labs,2023,12,"30,823","38.93 (20.12, 68.01)"
+Dravet syndrome,Optum-style closed claims with labs,2024,<11,"31,716",suppressed
+Friedreich ataxia,All sources,2019,<11,"41,978",suppressed
+Friedreich ataxia,All sources,2020,11,"53,609","20.52 (10.24, 36.71)"
+Friedreich ataxia,All sources,2021,12,"62,898","19.08 (9.86, 33.33)"
+Friedreich ataxia,All sources,2022,<11,"70,715",suppressed
+Friedreich ataxia,All sources,2023,11,"76,852","14.31 (7.15, 25.61)"
+Friedreich ataxia,All sources,2024,15,"75,768","19.80 (11.08, 32.65)"
+Friedreich ataxia,Komodo-style open claims,2019,<11,"8,131",suppressed
+Friedreich ataxia,Komodo-style open claims,2020,<11,"10,557",suppressed
+Friedreich ataxia,Komodo-style open claims,2021,<11,"12,479",suppressed
+Friedreich ataxia,Komodo-style open claims,2022,<11,"14,097",suppressed
+Friedreich ataxia,Komodo-style open claims,2023,<11,"15,551",suppressed
+Friedreich ataxia,Komodo-style open claims,2024,<11,"12,556",suppressed
+Friedreich ataxia,MarketScan-style closed claims,2019,<11,"16,681",suppressed
+Friedreich ataxia,MarketScan-style closed claims,2020,<11,"21,322",suppressed
+Friedreich ataxia,MarketScan-style closed claims,2021,<11,"25,117",suppressed
+Friedreich ataxia,MarketScan-style closed claims,2022,<11,"28,258",suppressed
+Friedreich ataxia,MarketScan-style closed claims,2023,<11,"30,446",suppressed
+Friedreich ataxia,MarketScan-style closed claims,2024,<11,"31,465",suppressed
+Friedreich ataxia,Optum-style closed claims with labs,2019,0,"17,165","0.00 (0.00, 21.49)"
+Friedreich ataxia,Optum-style closed claims with labs,2020,<11,"21,730",suppressed
+Friedreich ataxia,Optum-style closed claims with labs,2021,<11,"25,302",suppressed
+Friedreich ataxia,Optum-style closed claims with labs,2022,0,"28,361","0.00 (0.00, 13.01)"
+Friedreich ataxia,Optum-style closed claims with labs,2023,<11,"30,854",suppressed
+Friedreich ataxia,Optum-style closed claims with labs,2024,<11,"31,747",suppressed
+Lennox-Gastaut syndrome,All sources,2019,<11,"41,968",suppressed
+Lennox-Gastaut syndrome,All sources,2020,11,"53,588","20.53 (10.25, 36.73)"
+Lennox-Gastaut syndrome,All sources,2021,<11,"62,876",suppressed
+Lennox-Gastaut syndrome,All sources,2022,13,"70,693","18.39 (9.79, 31.45)"
+Lennox-Gastaut syndrome,All sources,2023,21,"76,832","27.33 (16.92, 41.78)"
+Lennox-Gastaut syndrome,All sources,2024,14,"75,765","18.48 (10.10, 31.00)"
+Lennox-Gastaut syndrome,Komodo-style open claims,2019,<11,"8,123",suppressed
+Lennox-Gastaut syndrome,Komodo-style open claims,2020,<11,"10,546",suppressed
+Lennox-Gastaut syndrome,Komodo-style open claims,2021,<11,"12,463",suppressed
+Lennox-Gastaut syndrome,Komodo-style open claims,2022,<11,"14,084",suppressed
+Lennox-Gastaut syndrome,Komodo-style open claims,2023,<11,"15,541",suppressed
+Lennox-Gastaut syndrome,Komodo-style open claims,2024,<11,"12,552",suppressed
+Lennox-Gastaut syndrome,MarketScan-style closed claims,2019,<11,"16,681",suppressed
+Lennox-Gastaut syndrome,MarketScan-style closed claims,2020,<11,"21,316",suppressed
+Lennox-Gastaut syndrome,MarketScan-style closed claims,2021,<11,"25,114",suppressed
+Lennox-Gastaut syndrome,MarketScan-style closed claims,2022,<11,"28,254",suppressed
+Lennox-Gastaut syndrome,MarketScan-style closed claims,2023,<11,"30,449",suppressed
+Lennox-Gastaut syndrome,MarketScan-style closed claims,2024,<11,"31,479",suppressed
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,2019,<11,"17,163",suppressed
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,2020,<11,"21,727",suppressed
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,2021,<11,"25,299",suppressed
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,2022,<11,"28,356",suppressed
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,2023,<11,"30,841",suppressed
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,2024,<11,"31,734",suppressed
+Spinal muscular atrophy,All sources,2019,15,"41,888","35.81 (20.04, 59.06)"
+Spinal muscular atrophy,All sources,2020,13,"53,504","24.30 (12.94, 41.55)"
+Spinal muscular atrophy,All sources,2021,16,"62,770","25.49 (14.57, 41.39)"
+Spinal muscular atrophy,All sources,2022,18,"70,564","25.51 (15.12, 40.31)"
+Spinal muscular atrophy,All sources,2023,19,"76,679","24.78 (14.92, 38.70)"
+Spinal muscular atrophy,All sources,2024,25,"75,592","33.07 (21.40, 48.82)"
+Spinal muscular atrophy,Komodo-style open claims,2019,<11,"8,065",suppressed
+Spinal muscular atrophy,Komodo-style open claims,2020,<11,"10,482",suppressed
+Spinal muscular atrophy,Komodo-style open claims,2021,<11,"12,392",suppressed
+Spinal muscular atrophy,Komodo-style open claims,2022,<11,"13,999",suppressed
+Spinal muscular atrophy,Komodo-style open claims,2023,11,"15,457","71.17 (35.53, 127.34)"
+Spinal muscular atrophy,Komodo-style open claims,2024,<11,"12,484",suppressed
+Spinal muscular atrophy,MarketScan-style closed claims,2019,<11,"16,670",suppressed
+Spinal muscular atrophy,MarketScan-style closed claims,2020,<11,"21,311",suppressed
+Spinal muscular atrophy,MarketScan-style closed claims,2021,<11,"25,095",suppressed
+Spinal muscular atrophy,MarketScan-style closed claims,2022,<11,"28,235",suppressed
+Spinal muscular atrophy,MarketScan-style closed claims,2023,<11,"30,415",suppressed
+Spinal muscular atrophy,MarketScan-style closed claims,2024,11,"31,411","35.02 (17.48, 62.66)"
+Spinal muscular atrophy,Optum-style closed claims with labs,2019,<11,"17,153",suppressed
+Spinal muscular atrophy,Optum-style closed claims with labs,2020,<11,"21,711",suppressed
+Spinal muscular atrophy,Optum-style closed claims with labs,2021,<11,"25,283",suppressed
+Spinal muscular atrophy,Optum-style closed claims with labs,2022,<11,"28,331",suppressed
+Spinal muscular atrophy,Optum-style closed claims with labs,2023,<11,"30,807",suppressed
+Spinal muscular atrophy,Optum-style closed claims with labs,2024,<11,"31,697",suppressed

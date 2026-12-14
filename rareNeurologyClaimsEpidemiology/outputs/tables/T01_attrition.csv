@@ -1,0 +1,16 @@
+Phenotype,Source,Persons in source,Any qualifying diagnosis,Meets primary definition,Meets age criterion,Index in study period,"365-day look-back, no prior diagnosis"
+Amyotrophic lateral sclerosis,Komodo-style open claims,"93,278",178,126,124,65,23
+Amyotrophic lateral sclerosis,MarketScan-style closed claims,"100,000",121,61,58,46,18
+Amyotrophic lateral sclerosis,Optum-style closed claims with labs,"100,000",124,64,61,41,23
+Dravet syndrome,Komodo-style open claims,"93,278",264,218,218,107,32
+Dravet syndrome,MarketScan-style closed claims,"100,000",328,262,262,202,49
+Dravet syndrome,Optum-style closed claims with labs,"100,000",242,183,183,144,35
+Friedreich ataxia,Komodo-style open claims,"93,278",214,170,170,79,28
+Friedreich ataxia,MarketScan-style closed claims,"100,000",237,168,168,131,25
+Friedreich ataxia,Optum-style closed claims with labs,"100,000",171,110,110,82,11
+Lennox-Gastaut syndrome,Komodo-style open claims,"93,278",225,175,175,83,22
+Lennox-Gastaut syndrome,MarketScan-style closed claims,"100,000",242,170,170,134,26
+Lennox-Gastaut syndrome,Optum-style closed claims with labs,"100,000",203,139,139,117,27
+Spinal muscular atrophy,Komodo-style open claims,"93,278",339,289,289,135,41
+Spinal muscular atrophy,MarketScan-style closed claims,"100,000",363,306,306,247,37
+Spinal muscular atrophy,Optum-style closed claims with labs,"100,000",307,235,235,190,28

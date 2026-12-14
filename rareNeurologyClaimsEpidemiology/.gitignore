@@ -1,0 +1,10 @@
+# Generated data: rebuilt by the pipeline, too large for version control
+data/
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS files
+.DS_Store

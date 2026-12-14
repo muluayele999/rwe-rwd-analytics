@@ -1,0 +1,14 @@
+domain,check,recordsFailing,status
+DM,one record per subject,0,PASS
+SC,one record per subject and test,0,PASS
+LB,"one record per subject, test and visit",0,PASS
+RS,one record per subject and visit,0,PASS
+SC,subject present in DM,0,PASS
+DS,subject present in DM,0,PASS
+LB,subject present in DM,0,PASS
+RS,subject present in DM,0,PASS
+DS,dates on or before data cutoff,0,PASS
+LB,dates on or before data cutoff,0,PASS
+RS,dates on or before data cutoff,0,PASS
+DM,dates on or before data cutoff,0,PASS
+LB,"result is POSITIVE, NEGATIVE or NOT EVALUABLE",0,PASS

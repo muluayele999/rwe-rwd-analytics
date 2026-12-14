@@ -1,0 +1,8 @@
+step,startedAt,elapsedSeconds,exitStatus
+pytest tests,2026-12-13 23:55:02,1.2,0
+stage01_syntheticSourceGeneration/generateSyntheticRegulatorySources.py,2026-12-13 23:55:04,7.3,0
+stage02_faersPreparation/deduplicateAndStandardizeFaers.py,2026-12-13 23:55:11,2.2,0
+stage03_safetySignals/detectDisproportionalitySignals.py,2026-12-13 23:55:13,1.6,0
+stage04_approvalTimelines/analyzeApprovalTimelines.py,2026-12-13 23:55:15,1.1,0
+stage05_trialLandscape/describeTrialLandscape.py,2026-12-13 23:55:16,0.9,0
+stage06_evidenceBrief/produceEvidenceBrief.py,2026-12-13 23:55:17,1.1,0

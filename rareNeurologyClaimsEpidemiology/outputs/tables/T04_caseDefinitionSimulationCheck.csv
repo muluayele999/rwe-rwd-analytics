@@ -1,0 +1,11 @@
+Phenotype,Case definition,Flagged by definition,True cases flagged,PPV %,Sensitivity among coded true cases %
+Amyotrophic lateral sclerosis,Primary,251,238,94.8,96.4
+Amyotrophic lateral sclerosis,Sensitivity (one code),423,247,58.4,100.0
+Dravet syndrome,Primary,663,643,97.0,95.5
+Dravet syndrome,Sensitivity (one code),834,673,80.7,100.0
+Friedreich ataxia,Primary,448,425,94.9,91.8
+Friedreich ataxia,Sensitivity (one code),622,463,74.4,100.0
+Lennox-Gastaut syndrome,Primary,484,461,95.2,94.5
+Lennox-Gastaut syndrome,Sensitivity (one code),670,488,72.8,100.0
+Spinal muscular atrophy,Primary,830,816,98.3,97.3
+Spinal muscular atrophy,Sensitivity (one code),"1,009",839,83.2,100.0

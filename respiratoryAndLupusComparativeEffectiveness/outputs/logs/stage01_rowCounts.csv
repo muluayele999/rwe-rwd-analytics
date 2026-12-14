@@ -1,0 +1,9 @@
+table,rows
+persons,26000
+enrollment,26000
+medicalClaims,420555
+pharmacyClaims,427298
+labResults,11028
+clinicalNotes,29940
+simulationTruth,26000
+chartReviewAbstraction,1500

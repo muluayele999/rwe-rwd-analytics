@@ -1,0 +1,18 @@
+id,type,title,sapSection,script,file
+T01,table,Cohort attrition,4,stage03_cohortConstruction/buildNewUserActiveComparatorCohorts.py,outputs/tables/T01_attrition.csv
+T02,table,"Baseline characteristics and balance, Single-inhaler triple vs LAMA/LABA",5.3,stage04_propensityScores/estimatePropensityScoresAndBalance.py,outputs/tables/T02_baseline_copdTripleVsLamaLaba.csv
+T03,table,"Baseline characteristics and balance, Anti-BLyS biologic vs Conventional immunosuppressant",5.3,stage04_propensityScores/estimatePropensityScoresAndBalance.py,outputs/tables/T03_baseline_lupusBiologicVsConventional.csv
+T04,table,Smoking status from clinical notes: performance against chart review (held-out notes),3,stage02_nlpPhenotyping/extractSmokingStatusFromNotes.py,outputs/tables/T04_nlpPerformance.csv
+T05,table,"Smoking status available at baseline, claims codes against clinical notes (COPD cohort)",3,stage03_cohortConstruction/buildNewUserActiveComparatorCohorts.py,outputs/tables/T05_smokingCoverage.csv
+T06,table,"Propensity score models: balance, effective sample size and discrimination",5,stage04_propensityScores/estimatePropensityScoresAndBalance.py,outputs/tables/T06_balanceSummary.csv
+T07,table,"Hazard ratios for exacerbation, negative control and severe lupus flare","6, 7",stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/tables/T07_hazardRatios.csv
+T08,table,"Lupus: change in daily oral steroid dose, days 181 to 365 against baseline",7.2,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/tables/T08_lupusSteroidChange.csv
+T09,table,Lupus: persistence on the index therapy by route,7.3,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/tables/T09_lupusPersistence.csv
+T10,table,"COPD: annual exacerbation rates, triple vs LAMA/LABA",8.1,stage06_healthcareResourceUse/estimateUtilizationAndCost.py,outputs/tables/T10_exacerbationRates.csv
+T11,table,Annual healthcare costs per patient-year,8.2,stage06_healthcareResourceUse/estimateUtilizationAndCost.py,outputs/tables/T11_annualCosts.csv
+T12,table,E-values for the primary estimates,7.4,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/tables/T12_eValues.csv
+F01,figure,"Covariate balance before and after IPTW, triple vs LAMA/LABA",5.3,stage04_propensityScores/estimatePropensityScoresAndBalance.py,outputs/figures/F01_loveplotCopd.png
+F02,figure,"Hazard ratio for first exacerbation across analyses, triple vs LAMA/LABA",6,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/figures/F02_forestCopd.png
+F03,figure,Negative control outcome across adjustment strategies,7.3,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/figures/F03_forestNegativeControl.png
+F04,figure,IPTW-weighted cumulative incidence of first exacerbation,6,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/figures/F04_copdExacerbationIncidence.png
+F05,figure,IPTW-weighted cumulative incidence of first severe lupus flare,7,stage05_outcomeAnalysis/estimateComparativeEffectiveness.py,outputs/figures/F05_lupusFlareIncidence.png

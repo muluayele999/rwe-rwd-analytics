@@ -1,0 +1,38 @@
+phenotype,role,codeSystem,code,description
+SMA,qualifying_diagnosis,ICD10CM,G120,Infantile spinal muscular atrophy type I
+SMA,qualifying_diagnosis,ICD10CM,G121,Other inherited spinal muscular atrophy
+SMA,qualifying_diagnosis,ICD10CM,G129,Spinal muscular atrophy unspecified
+SMA,presenting_symptom,ICD10CM,M6281,Muscle weakness generalized
+SMA,presenting_symptom,ICD10CM,R620,Delayed milestone in childhood
+SMA,presenting_symptom,ICD10CM,P9421,Congenital hypotonia
+SMA,disease_specific_therapy,THERAPY_CLASS,ASO_INTRATHECAL_SMN2,Intrathecal antisense oligonucleotide targeting SMN2 splicing
+SMA,disease_specific_therapy,THERAPY_CLASS,SPLICING_MODIFIER_ORAL_SMN2,Oral small-molecule SMN2 splicing modifier
+SMA,disease_specific_therapy,THERAPY_CLASS,GENE_THERAPY_SMN1,One-time SMN1 gene replacement therapy
+SMA,genetic_confirmation,GENETIC_TEST,SMN1_BIALLELIC_LOSS,SMN1 biallelic deletion or mutation
+FA,qualifying_diagnosis,ICD10CM,G1111,Friedreich ataxia
+FA,presenting_symptom,ICD10CM,R270,Ataxia unspecified
+FA,presenting_symptom,ICD10CM,R2681,Unsteadiness on feet
+FA,presenting_symptom,ICD10CM,R2689,Other abnormalities of gait and mobility
+FA,disease_specific_therapy,THERAPY_CLASS,NRF2_ACTIVATOR_ORAL,Oral Nrf2 pathway activator
+FA,genetic_confirmation,GENETIC_TEST,FXN_GAA_EXPANSION,Biallelic FXN GAA repeat expansion
+ALS,qualifying_diagnosis,ICD10CM,G1221,Amyotrophic lateral sclerosis
+ALS,presenting_symptom,ICD10CM,M6281,Muscle weakness generalized
+ALS,presenting_symptom,ICD10CM,R1310,Dysphagia unspecified
+ALS,presenting_symptom,ICD10CM,R4781,Slurred speech
+ALS,disease_specific_therapy,THERAPY_CLASS,GLUTAMATE_MODULATOR_ORAL,Oral glutamate release modulator
+ALS,disease_specific_therapy,THERAPY_CLASS,ASO_INTRATHECAL_SOD1,Intrathecal antisense oligonucleotide targeting SOD1
+ALS,genetic_confirmation,GENETIC_TEST,SOD1_PATHOGENIC_VARIANT,SOD1 pathogenic variant
+DRAVET,qualifying_diagnosis,ICD10CM,G40833,Dravet syndrome intractable with status epilepticus
+DRAVET,qualifying_diagnosis,ICD10CM,G40834,Dravet syndrome intractable without status epilepticus
+DRAVET,presenting_symptom,ICD10CM,R5600,Simple febrile convulsions
+DRAVET,presenting_symptom,ICD10CM,R569,Unspecified convulsions
+DRAVET,disease_specific_therapy,THERAPY_CLASS,CANNABIDIOL_ORAL,Oral cannabidiol antiseizure therapy
+DRAVET,disease_specific_therapy,THERAPY_CLASS,SEROTONERGIC_ANTISEIZURE_ORAL,Oral serotonergic antiseizure therapy
+DRAVET,genetic_confirmation,GENETIC_TEST,SCN1A_PATHOGENIC_VARIANT,SCN1A pathogenic variant
+LGS,qualifying_diagnosis,ICD10CM,G40812,Lennox-Gastaut syndrome not intractable without status epilepticus
+LGS,qualifying_diagnosis,ICD10CM,G40813,Lennox-Gastaut syndrome intractable with status epilepticus
+LGS,qualifying_diagnosis,ICD10CM,G40814,Lennox-Gastaut syndrome intractable without status epilepticus
+LGS,presenting_symptom,ICD10CM,R569,Unspecified convulsions
+LGS,presenting_symptom,ICD10CM,F88,Other disorders of psychological development
+LGS,disease_specific_therapy,THERAPY_CLASS,CANNABIDIOL_ORAL,Oral cannabidiol antiseizure therapy
+LGS,disease_specific_therapy,THERAPY_CLASS,SEROTONERGIC_ANTISEIZURE_ORAL,Oral serotonergic antiseizure therapy

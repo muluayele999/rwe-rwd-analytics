@@ -1,0 +1,5 @@
+Source,Persons treated,Completed loading,Maintenance intervals,"Interval days, median (Q1, Q3)",Intervals within 120 +/- 30 days %,Persons with every interval on target %
+All sources,490,421,"2,913","126 (115, 179)",71.1,24.8
+Komodo-style open claims,165,158,"1,637","130 (117, 229)",62.6,2.0
+MarketScan-style closed claims,190,155,731,"123 (114, 136)",82.5,39.9
+Optum-style closed claims with labs,135,108,545,"124 (113, 136)",81.3,39.8

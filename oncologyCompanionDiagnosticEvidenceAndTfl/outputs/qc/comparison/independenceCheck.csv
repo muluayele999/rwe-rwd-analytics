@@ -1,0 +1,4 @@
+qcProgram,readsProductionCodeOrDatasets,status
+qc/python/qcIndependentRerun.py,FALSE,PASS
+qc/r/qcIndependentRerun.Rmd,FALSE,PASS
+qc/r/renderQcRerun.R,FALSE,PASS

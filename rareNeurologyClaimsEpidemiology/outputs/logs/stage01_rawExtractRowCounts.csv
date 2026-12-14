@@ -1,0 +1,12 @@
+source,table,rows
+marketscanStyle,enrollment_detail,115090
+marketscanStyle,inpatient_admissions,13450
+marketscanStyle,outpatient_services,413320
+marketscanStyle,outpatient_pharmacy_claims,542524
+optumStyle,member_enrollment,115179
+optumStyle,medical_claims,426746
+optumStyle,pharmacy_claims,545621
+optumStyle,lab_results,218
+komodoStyle,patients,93278
+komodoStyle,medical_events,307776
+komodoStyle,pharmacy_events,387158

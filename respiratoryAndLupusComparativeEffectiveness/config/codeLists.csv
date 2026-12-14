@@ -1,0 +1,37 @@
+concept,codeSystem,code,description
+copdDiagnosis,ICD10CM,J449,Chronic obstructive pulmonary disease unspecified
+copdDiagnosis,ICD10CM,J441,COPD with acute exacerbation
+copdDiagnosis,ICD10CM,J440,COPD with acute lower respiratory infection
+copdExacerbation,ICD10CM,J441,COPD with acute exacerbation
+copdExacerbation,ICD10CM,J440,COPD with acute lower respiratory infection
+heartFailure,ICD10CM,I509,Heart failure unspecified
+diabetes,ICD10CM,E119,Type 2 diabetes without complications
+depression,ICD10CM,F329,Major depressive disorder single episode unspecified
+asthma,ICD10CM,J45909,Unspecified asthma uncomplicated
+smokingCurrentCode,ICD10CM,F17210,Nicotine dependence cigarettes uncomplicated
+smokingFormerCode,ICD10CM,Z87891,Personal history of nicotine dependence
+negativeControlOutcome,ICD10CM,K3580,Acute appendicitis without perforation
+lupusDiagnosis,ICD10CM,M3210,Systemic lupus erythematosus organ involvement unspecified
+lupusDiagnosis,ICD10CM,M3214,Glomerular disease in systemic lupus erythematosus
+lupusDiagnosis,ICD10CM,M329,Systemic lupus erythematosus unspecified
+lupusNephritis,ICD10CM,M3214,Glomerular disease in systemic lupus erythematosus
+homeOxygen,HCPCS,E1390,Oxygen concentrator
+pulmonaryFunctionTest,CPT,94010,Spirometry
+copdMaintenance,DRUG_CLASS,LAMA_LABA,Long-acting muscarinic antagonist plus long-acting beta agonist
+copdMaintenance,DRUG_CLASS,ICS_LABA,Inhaled corticosteroid plus long-acting beta agonist
+copdMaintenance,DRUG_CLASS,TRIPLE_SINGLE_INHALER,Single-inhaler ICS plus LAMA plus LABA
+priorMaintenance,DRUG_CLASS,LAMA,Long-acting muscarinic antagonist
+priorMaintenance,DRUG_CLASS,LABA,Long-acting beta agonist
+priorMaintenance,DRUG_CLASS,ICS,Inhaled corticosteroid
+priorMaintenance,DRUG_CLASS,LAMA_LABA,Long-acting muscarinic antagonist plus long-acting beta agonist
+priorMaintenance,DRUG_CLASS,ICS_LABA,Inhaled corticosteroid plus long-acting beta agonist
+priorMaintenance,DRUG_CLASS,TRIPLE_SINGLE_INHALER,Single-inhaler ICS plus LAMA plus LABA
+oralCorticosteroid,DRUG_CLASS,ORAL_CORTICOSTEROID,Oral corticosteroid (prednisone equivalent)
+respiratoryAntibiotic,DRUG_CLASS,RESPIRATORY_ANTIBIOTIC,Antibiotic for respiratory infection
+rescueInhaler,DRUG_CLASS,SABA,Short-acting beta agonist
+lupusBiologic,DRUG_CLASS,ANTI_BLYS_SUBCUTANEOUS,Anti-BLyS monoclonal antibody subcutaneous
+lupusBiologic,HCPCS_SYNTHETIC,SYNJ2001,Anti-BLyS monoclonal antibody intravenous infusion
+conventionalImmunosuppressant,DRUG_CLASS,MYCOPHENOLATE,Mycophenolate
+conventionalImmunosuppressant,DRUG_CLASS,AZATHIOPRINE,Azathioprine
+conventionalImmunosuppressant,DRUG_CLASS,METHOTREXATE,Methotrexate
+antimalarial,DRUG_CLASS,HYDROXYCHLOROQUINE,Hydroxychloroquine

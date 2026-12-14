@@ -1,0 +1,39 @@
+{
+  "studyTitle": "Incidence, prevalence and patient journeys of rare neurological conditions in US claims and EHR data",
+  "protocolVersion": "1.0",
+  "statisticalAnalysisPlanVersion": "1.0",
+  "freezeLabel": "freeze_v1",
+  "randomSeed": 20261215,
+  "dataStartDate": "2016-01-01",
+  "dataEndDate": "2024-12-31",
+  "studyStartDate": "2019-01-01",
+  "studyEndDate": "2024-12-31",
+  "lookbackDays": 365,
+  "allowedEnrollmentGapDays": 45,
+  "openClaimsActivityGapDays": 365,
+  "outpatientConfirmationMinDays": 30,
+  "outpatientConfirmationMaxDays": 365,
+  "therapyConfirmationWindowDays": 365,
+  "symptomLookbackDays": 1095,
+  "minimumAdultAgeYears": 18,
+  "smallCellThreshold": 11,
+  "ratePerPersons": 100000,
+  "confidenceLevel": 0.95,
+  "intrathecalLoadingDoses": 4,
+  "intrathecalMaintenanceTargetDays": 120,
+  "intrathecalMaintenanceToleranceDays": 30,
+  "sources": {
+    "marketscanStyle": {"persons": 100000, "minimumAge": 0, "maximumAge": 64, "closedClaims": true},
+    "optumStyle": {"persons": 100000, "minimumAge": 0, "maximumAge": 89, "closedClaims": true},
+    "komodoStyle": {"persons": 100000, "minimumAge": 0, "maximumAge": 89, "closedClaims": false, "claimCaptureProbability": 0.7}
+  },
+  "dataQualityThresholdsPercent": {
+    "duplicateRows": 1.0,
+    "invalidDiagnosisCode": 0.5,
+    "eventBeforeBirth": 0.5,
+    "eventAfterDataEnd": 0.5,
+    "eventOutsideEnrollment": 1.0,
+    "missingSex": 2.0,
+    "eventAfterDeath": 0.5
+  }
+}

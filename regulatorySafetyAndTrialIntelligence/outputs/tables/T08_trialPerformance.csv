@@ -1,0 +1,14 @@
+condition,phase,completedTrials,medianEnrollment,medianSites,medianDurationMonths,medianEnrollmentPerSitePerMonth,medianUsSiteShare
+Acute Myeloid Leukemia,PHASE3,55,419.0,52.0,15.77,0.59,0.4
+Amyotrophic Lateral Sclerosis,PHASE3,35,169.0,34.0,17.05,0.29,0.43
+Breast Cancer,PHASE3,57,473.0,49.0,16.46,0.59,0.42
+Colorectal Cancer,PHASE3,57,417.0,49.0,13.4,0.67,0.4
+Dravet Syndrome,PHASE3,33,182.0,37.0,18.89,0.28,0.38
+Friedreich Ataxia,PHASE3,22,163.0,24.0,31.46,0.25,0.47
+Lennox-Gastaut Syndrome,PHASE3,30,182.0,31.0,17.58,0.32,0.37
+Melanoma,PHASE3,57,390.0,58.0,11.53,0.61,0.39
+Multiple Sclerosis,PHASE3,41,365.0,56.0,14.03,0.59,0.39
+Narcolepsy,PHASE3,31,468.0,50.0,12.16,0.66,0.41
+Non-Small Cell Lung Cancer,PHASE3,71,418.0,49.0,12.65,0.64,0.39
+Small Cell Lung Cancer,PHASE3,48,443.0,50.5,11.79,0.57,0.41
+Spinal Muscular Atrophy,PHASE3,27,151.0,34.0,15.51,0.29,0.39

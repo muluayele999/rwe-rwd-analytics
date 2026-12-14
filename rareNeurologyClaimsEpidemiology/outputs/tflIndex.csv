@@ -1,0 +1,18 @@
+tflId,type,title,sapSection,producingScript,outputFile
+T01,table,Cohort attrition by phenotype and data source,4.4,stage04_cohortConstruction/buildRareNeurologyCohorts.R,outputs/tables/T01_attrition.csv
+T02,table,Characteristics of the incident cohort at index,4.5,stage04_cohortConstruction/buildRareNeurologyCohorts.R,outputs/tables/T02_baselineCharacteristics.csv
+T03,table,Positive predictive value of the case definitions against genetic testing,4.6,stage04_cohortConstruction/buildRareNeurologyCohorts.R,outputs/tables/T03_caseDefinitionGeneticValidation.csv
+T04,table,Case definitions checked against the simulation truth (synthetic data only),4.6,stage04_cohortConstruction/buildRareNeurologyCohorts.R,outputs/tables/T04_caseDefinitionSimulationCheck.csv
+T05,table,"Incidence 2019 to 2024, with and without the look-back washout","5.1, 5.3",stage05_epidemiologyEstimation/estimateIncidenceAndPrevalence.R,outputs/tables/T05_incidencePooled.csv
+T06,table,Incidence by calendar year and data source,5.2,stage05_epidemiologyEstimation/estimateIncidenceAndPrevalence.R,outputs/tables/T06_incidenceByYear.csv
+T07,table,Period prevalence by calendar year and data source,6.1,stage05_epidemiologyEstimation/estimateIncidenceAndPrevalence.R,outputs/tables/T07_prevalenceByYear.csv
+T08,table,Time from first presenting-symptom code to diagnosis,7.1,stage06_patientJourney/describePatientJourneys.R,outputs/tables/T08_diagnosticDelay.csv
+T09,table,Time from diagnosis to first disease-specific therapy,7.2,stage06_patientJourney/describePatientJourneys.R,outputs/tables/T09_timeToTreatment.csv
+T10,table,First and second disease-specific therapy class,7.3,stage06_patientJourney/describePatientJourneys.R,outputs/tables/T10_treatmentPathways.csv
+T11,table,Maintenance dosing intervals for intrathecal SMN2 antisense therapy,7.4,stage06_patientJourney/describePatientJourneys.R,outputs/tables/T11_intrathecalMaintenance.csv
+T12,table,Survival from ALS diagnosis in the source that records death,7.5,stage06_patientJourney/describePatientJourneys.R,outputs/tables/T12_alsSurvival.csv
+L01,listing,Data-quality checks run before the data freeze,3,stage02_standardizationAndDataQuality/standardizeAndCheckDataQuality.R,outputs/listings/L01_dataQualityFindings.csv
+F01,figure,"Period prevalence per 100,000 persons by year, all sources",6.1,stage05_epidemiologyEstimation/estimateIncidenceAndPrevalence.R,outputs/figures/F01_prevalenceTrend.png
+F02,figure,Pooled incidence 2019 to 2024 with and without the look-back washout,5.3,stage05_epidemiologyEstimation/estimateIncidenceAndPrevalence.R,outputs/figures/F02_incidenceWashoutComparison.png
+F03,figure,Cumulative probability of starting disease-specific therapy after diagnosis,7.2,stage06_patientJourney/describePatientJourneys.R,outputs/figures/F03_timeToTreatment.png
+F05,figure,"Share of maintenance intervals within 120 +/- 30 days, by source",7.4,stage06_patientJourney/describePatientJourneys.R,outputs/figures/F05_intrathecalIntervalsWithinTarget.png

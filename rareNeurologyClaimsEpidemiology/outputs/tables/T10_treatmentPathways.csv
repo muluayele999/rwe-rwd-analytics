@@ -1,0 +1,27 @@
+Phenotype,Confirmed cases,Pathway,Persons,% of cases
+Amyotrophic lateral sclerosis,243,glutamate modulator oral,167,68.7
+Amyotrophic lateral sclerosis,243,no disease-specific therapy observed,72,29.6
+Amyotrophic lateral sclerosis,243,aso intrathecal sod1,<11,suppressed
+Amyotrophic lateral sclerosis,243,glutamate modulator oral then aso intrathecal sod1,<11,suppressed
+Dravet syndrome,663,cannabidiol oral,230,34.7
+Dravet syndrome,663,no disease-specific therapy observed,230,34.7
+Dravet syndrome,663,serotonergic antiseizure oral,103,15.5
+Dravet syndrome,663,cannabidiol oral then serotonergic antiseizure oral,61,9.2
+Dravet syndrome,663,cannabidiol oral + serotonergic antiseizure oral,15,2.3
+Dravet syndrome,663,serotonergic antiseizure oral then cannabidiol oral,suppressed (complementary),suppressed
+Dravet syndrome,663,serotonergic antiseizure oral + cannabidiol oral,<11,suppressed
+Friedreich ataxia,448,no disease-specific therapy observed,269,60.0
+Friedreich ataxia,448,nrf2 activator oral,179,40.0
+Lennox-Gastaut syndrome,484,no disease-specific therapy observed,219,45.2
+Lennox-Gastaut syndrome,484,cannabidiol oral,160,33.1
+Lennox-Gastaut syndrome,484,serotonergic antiseizure oral,55,11.4
+Lennox-Gastaut syndrome,484,cannabidiol oral then serotonergic antiseizure oral,37,7.6
+Lennox-Gastaut syndrome,484,serotonergic antiseizure oral then cannabidiol oral,<11,suppressed
+Lennox-Gastaut syndrome,484,cannabidiol oral + serotonergic antiseizure oral,<11,suppressed
+Lennox-Gastaut syndrome,484,serotonergic antiseizure oral + cannabidiol oral,<11,suppressed
+Spinal muscular atrophy,830,aso intrathecal smn2,444,53.5
+Spinal muscular atrophy,830,no disease-specific therapy observed,222,26.7
+Spinal muscular atrophy,830,splicing modifier oral smn2,83,10.0
+Spinal muscular atrophy,830,aso intrathecal smn2 then splicing modifier oral smn2,45,5.4
+Spinal muscular atrophy,830,gene therapy smn1,suppressed (complementary),suppressed
+Spinal muscular atrophy,830,aso intrathecal smn2 + splicing modifier oral smn2,<11,suppressed

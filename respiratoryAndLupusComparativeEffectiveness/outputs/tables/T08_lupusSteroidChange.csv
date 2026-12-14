@@ -1,0 +1,4 @@
+analysis,persons,"Difference, mg/day (95% CI)"
+Unadjusted,3119,"-2.03 (-2.10, -1.97)"
+"IPTW, logistic propensity score (primary)",3119,"-1.87 (-1.95, -1.79)"
+Overlap weights,3119,"-1.94 (-2.02, -1.87)"

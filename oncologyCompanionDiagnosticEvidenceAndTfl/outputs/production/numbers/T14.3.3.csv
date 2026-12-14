@@ -1,0 +1,9 @@
+tflId,rowKey,columnKey,value,valueText
+T14.3.3,leadTime,recurrences,297,
+T14.3.3,leadTime,recurrencesWithSurveillanceTest,297,
+T14.3.3,leadTime,molecularBeforeRadiological,282,
+T14.3.3,leadTime,median,3.1211498973306,
+T14.3.3,leadTime,q1,0.164271047227926,
+T14.3.3,leadTime,q3,6.14373716632444,
+T14.3.3,leadTime,minimum,0,
+T14.3.3,leadTime,maximum,27.5975359342916,

@@ -1,0 +1,11 @@
+cohort,step,persons
+COPD,Persons with any COPD maintenance fill,20000
+COPD,One maintenance class on the index date,19990
+COPD,No long-acting maintenance fill in prior 365 days (new user),16992
+COPD,365 days continuous enrollment before index,16992
+COPD,COPD diagnosis in baseline,16533
+COPD,Age 40 or over,16533
+Lupus,Persons with any anti-BLyS or conventional immunosuppressant exposure,6000
+Lupus,365 days continuous enrollment before index,6000
+Lupus,SLE diagnosis in baseline,5998
+Lupus,Age 18 or over,5998

@@ -1,0 +1,5 @@
+group,persons,discontinued,persistentAt180Days,persistentAt365Days,hazardRatio,lower,upper
+Anti-BLyS intravenous,1071,164,0.877,0.797,,,
+Anti-BLyS subcutaneous,1306,254,0.841,0.744,,,
+Conventional immunosuppressant,3621,835,0.817,0.7,,,
+"Hazard ratio for discontinuation, subcutaneous vs intravenous (unadjusted)",2377,418,,,1.344,1.104,1.635

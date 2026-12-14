@@ -1,0 +1,13 @@
+method,status,precision,recall,f1,notes
+rule-based,current,0.99,0.877,0.93,220
+rule-based,former,0.98,0.874,0.924,286
+rule-based,never,0.952,0.635,0.762,63
+rule-based,unknown,0.439,0.984,0.607,62
+rule-based,macro average,0.84,0.843,0.806,631
+rule-based,accuracy,,,0.862,631
+TF-IDF logistic regression,current,0.991,0.986,0.989,220
+TF-IDF logistic regression,former,0.979,0.997,0.988,286
+TF-IDF logistic regression,never,0.947,0.857,0.9,63
+TF-IDF logistic regression,unknown,0.922,0.952,0.937,62
+TF-IDF logistic regression,macro average,0.96,0.948,0.953,631
+TF-IDF logistic regression,accuracy,,,0.975,631

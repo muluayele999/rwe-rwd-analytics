@@ -1,0 +1,41 @@
+source,tableName,checkCategory,checkName,rowsChecked,rowsFailing,percentFailing,thresholdPercent,status,actionTaken
+marketscanStyle,person,completeness,missingSex,100000,500,0.5,2,PASS,flagged
+marketscanStyle,person,completeness,missingBirthYear,100000,0,0,0,PASS,none
+marketscanStyle,medicalClaim,plausibility,exactDuplicateClaimRow,426770,656,0.154,1,PASS,dropped
+marketscanStyle,medicalClaim,conformance,invalidOrMissingDiagnosisCode,426114,426,0.1,0.5,PASS,invalid code set to missing
+marketscanStyle,medicalClaim,plausibility,orphanEventWithoutPerson,426114,0,0,0,PASS,none
+marketscanStyle,medicalClaim,plausibility,eventBeforeBirth,426114,248,0.058,0.5,PASS,dropped
+marketscanStyle,medicalClaim,plausibility,eventAfterDataEnd,425866,638,0.15,0.5,PASS,dropped
+marketscanStyle,medicalClaim,plausibility,eventAfterDeath,425228,0,0,0.5,PASS,none
+marketscanStyle,medicalClaim,conformance,eventOutsideEnrollment,425228,621,0.146,1,PASS,dropped
+marketscanStyle,pharmacyClaim,plausibility,orphanEventWithoutPerson,542524,0,0,0,PASS,none
+marketscanStyle,pharmacyClaim,plausibility,eventBeforeBirth,542524,0,0,0.5,PASS,none
+marketscanStyle,pharmacyClaim,plausibility,eventAfterDataEnd,542524,0,0,0.5,PASS,none
+marketscanStyle,pharmacyClaim,plausibility,eventAfterDeath,542524,0,0,0.5,PASS,none
+marketscanStyle,pharmacyClaim,conformance,eventOutsideEnrollment,542524,0,0,1,PASS,none
+optumStyle,person,completeness,missingSex,100000,500,0.5,2,PASS,flagged
+optumStyle,person,completeness,missingBirthYear,100000,0,0,0,PASS,none
+optumStyle,medicalClaim,plausibility,exactDuplicateClaimRow,426746,690,0.162,1,PASS,dropped
+optumStyle,medicalClaim,conformance,invalidOrMissingDiagnosisCode,426056,427,0.1,0.5,PASS,invalid code set to missing
+optumStyle,medicalClaim,plausibility,orphanEventWithoutPerson,426056,0,0,0,PASS,none
+optumStyle,medicalClaim,plausibility,eventBeforeBirth,426056,251,0.059,0.5,PASS,dropped
+optumStyle,medicalClaim,plausibility,eventAfterDataEnd,425805,629,0.148,0.5,PASS,dropped
+optumStyle,medicalClaim,plausibility,eventAfterDeath,425176,18,0.004,0.5,PASS,dropped
+optumStyle,medicalClaim,conformance,eventOutsideEnrollment,425158,615,0.145,1,PASS,dropped
+optumStyle,pharmacyClaim,plausibility,orphanEventWithoutPerson,545621,0,0,0,PASS,none
+optumStyle,pharmacyClaim,plausibility,eventBeforeBirth,545621,0,0,0.5,PASS,none
+optumStyle,pharmacyClaim,plausibility,eventAfterDataEnd,545621,0,0,0.5,PASS,none
+optumStyle,pharmacyClaim,plausibility,eventAfterDeath,545621,0,0,0.5,PASS,none
+optumStyle,pharmacyClaim,conformance,eventOutsideEnrollment,545621,0,0,1,PASS,none
+komodoStyle,person,completeness,missingSex,93278,468,0.502,2,PASS,flagged
+komodoStyle,person,completeness,missingBirthYear,93278,0,0,0,PASS,none
+komodoStyle,medicalClaim,plausibility,exactDuplicateClaimRow,307776,479,0.156,1,PASS,dropped
+komodoStyle,medicalClaim,conformance,invalidOrMissingDiagnosisCode,307297,308,0.1,0.5,PASS,invalid code set to missing
+komodoStyle,medicalClaim,plausibility,orphanEventWithoutPerson,307297,0,0,0,PASS,none
+komodoStyle,medicalClaim,plausibility,eventBeforeBirth,307297,180,0.059,0.5,PASS,dropped
+komodoStyle,medicalClaim,plausibility,eventAfterDataEnd,307117,156,0.051,0.5,PASS,dropped
+komodoStyle,medicalClaim,plausibility,eventAfterDeath,306961,0,0,0.5,PASS,none
+komodoStyle,pharmacyClaim,plausibility,orphanEventWithoutPerson,387158,0,0,0,PASS,none
+komodoStyle,pharmacyClaim,plausibility,eventBeforeBirth,387158,0,0,0.5,PASS,none
+komodoStyle,pharmacyClaim,plausibility,eventAfterDataEnd,387158,0,0,0.5,PASS,none
+komodoStyle,pharmacyClaim,plausibility,eventAfterDeath,387158,0,0,0.5,PASS,none

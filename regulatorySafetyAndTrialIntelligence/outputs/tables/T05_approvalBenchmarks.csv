@@ -1,0 +1,10 @@
+grouping,group,applications,approved,medianMonthsToApproval,approvedWithin12Months,firstCycleApprovalShare
+priorityReview,Priority review,210,195,8.21,0.72,0.76
+priorityReview,Standard review,210,191,12.32,0.35,0.74
+breakthroughTherapy,Breakthrough therapy,86,80,8.08,0.77,0.82
+breakthroughTherapy,No breakthrough designation,334,306,12.09,0.48,0.73
+orphanDesignation,Orphan designation,155,138,11.66,0.59,0.78
+orphanDesignation,No orphan designation,265,248,11.99,0.5,0.73
+therapeuticArea,Neurology,87,80,11.96,0.53,0.78
+therapeuticArea,Oncology,151,136,11.5,0.55,0.74
+therapeuticArea,Other areas,182,170,11.86,0.53,0.75

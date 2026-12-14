@@ -1,0 +1,9 @@
+"script","startedAt","elapsedSeconds","exitStatus"
+"tests/runUnitTests.R","2026-12-13 22:30:50",2.2,0
+"stage01_syntheticDataGeneration/generateSyntheticVendorExtracts.R","2026-12-13 22:30:53",25.1,0
+"stage02_standardizationAndDataQuality/standardizeAndCheckDataQuality.R","2026-12-13 22:31:18",31.4,0
+"stage03_dataFreeze/freezeAnalysisDataset.R","2026-12-13 22:31:49",5.3,0
+"stage04_cohortConstruction/buildRareNeurologyCohorts.R","2026-12-13 22:31:54",5.4,0
+"stage05_epidemiologyEstimation/estimateIncidenceAndPrevalence.R","2026-12-13 22:32:00",18.3,0
+"stage06_patientJourney/describePatientJourneys.R","2026-12-13 22:32:18",4.6,0
+"stage07_reportingOutputs/produceTablesFiguresListings.R","2026-12-13 22:32:23",15.3,0

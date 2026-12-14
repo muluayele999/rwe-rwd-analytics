@@ -1,0 +1,12 @@
+tflId,type,title,population,sapSection,bookmark,productionProgram,qcR,qcPython
+T14.1.1,table,Patient disposition,All screened patients,6.1,tfl_T14_1_1,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.1.2,table,Demographics and baseline characteristics by arm,Randomized MRD-positive (ITT),6.2,tfl_T14_1_2,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.2.1,table,Disease-free survival by arm,Randomized MRD-positive (ITT),7.1,tfl_T14_2_1,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.2.2,table,Disease-free survival hazard ratio by subgroup,Randomized MRD-positive (ITT),7.2,tfl_T14_2_2,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.2.3,table,Overall survival by arm,Randomized MRD-positive (ITT),7.3,tfl_T14_2_3,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.3.1,table,Landmark concordance of the investigational and comparator assays,Both assays evaluable at landmark,8.1,tfl_T14_3_1,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.3.2,table,Clinical performance of landmark MRD status for recurrence within 24 months,Clinical performance population,8.2,tfl_T14_3_2,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+T14.3.3,table,Molecular lead time before radiological recurrence,Recurrences with surveillance testing,8.3,tfl_T14_3_3,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,yes
+F14.2.1,figure,Kaplan-Meier disease-free survival by arm,Randomized MRD-positive (ITT),7.1,tfl_F14_2_1,stage04_productionTfls/produceTflNumbersAndDisplays.R,no,no
+F14.3.1,figure,Kaplan-Meier disease-free survival by landmark MRD status,Clinical performance population,8.2,tfl_F14_3_1,stage04_productionTfls/produceTflNumbersAndDisplays.R,no,no
+L16.2.1,listing,Patients with discordant landmark assay results,Both assays evaluable at landmark,8.1,tfl_L16_2_1,stage04_productionTfls/produceTflNumbersAndDisplays.R,yes,no

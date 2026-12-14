@@ -1,0 +1,12 @@
+id,type,title,file
+T01,table,Report deduplication,outputs/tables/T01_faersPreparation.csv
+T02,table,Product and event pairs meeting either signal criterion,outputs/tables/T02_focusProductSignals.csv
+T03,table,Quarter from which each pair met the criteria in every later quarter (cumulative data),outputs/tables/T03_signalTiming.csv
+T04,table,Signal criteria against the pairs seeded in the simulation,outputs/tables/T04_signalSimulationCheck.csv
+F01,figure,Information component lower bound by quarter for selected pairs,outputs/figures/F01_signalTrends.png
+T05,table,Months from submission to approval and first-cycle approval share,outputs/tables/T05_approvalBenchmarks.csv
+T06,table,Cox model for the rate of approval,outputs/tables/T06_approvalRateModel.csv
+F02,figure,Cumulative share approved by review pathway,outputs/figures/F02_approvalCurves.png
+T07,table,Recruiting industry phase 2 and 3 trials and termination share by condition,outputs/tables/T07_competitiveDensity.csv
+T08,table,"Completed phase 3 trials: size, sites, duration and enrollment rate",outputs/tables/T08_trialPerformance.csv
+F03,figure,"Enrollment per site per month, completed phase 2 and 3 trials",outputs/figures/F03_enrollmentRates.png

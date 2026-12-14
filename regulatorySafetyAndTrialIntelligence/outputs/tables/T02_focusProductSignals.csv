@@ -1,0 +1,21 @@
+product,therapeuticArea,preferredTerm,cases,expectedCases,PRR (95% CI),ROR (95% CI),ic025,evansSignal,icSignal
+ATAXIVELONE,neurology,Hepatic enzyme increased,262,99.41,"2.68 (2.41, 2.97)","3.38 (2.93, 3.92)",1.19,1,1
+ATAXIVELONE,neurology,Headache,22,12.56,"1.76 (1.16, 2.67)","1.78 (1.16, 2.73)",0.07,0,1
+ATAXIVELONE,neurology,Weight decreased,10,4.92,"2.05 (1.10, 3.83)","2.07 (1.10, 3.88)",-0.12,1,0
+CANABIDEX,neurology,Somnolence,66,13.57,"5.05 (3.98, 6.41)","5.37 (4.16, 6.94)",1.83,1,1
+CANABIDEX,neurology,Transaminases increased,74,20.75,"3.66 (2.93, 4.57)","3.89 (3.06, 4.96)",1.42,1,1
+CANABIDEX,neurology,Hepatic enzyme increased,147,102.0,"1.45 (1.25, 1.68)","1.53 (1.28, 1.83)",0.25,0,1
+CHECKPOMAB,oncology,Pneumonitis,277,35.61,"8.38 (7.54, 9.32)","11.19 (9.70, 12.90)",2.74,1,1
+CHECKPOMAB,oncology,Colitis,501,82.57,"6.41 (6.00, 6.85)","11.78 (10.39, 13.36)",2.45,1,1
+CHECKPOMAB,oncology,Hypothyroidism,27,4.09,"7.02 (4.77, 10.33)","7.19 (4.84, 10.68)",1.94,1,1
+CHECKPOMAB,oncology,Malaise,36,21.12,"1.72 (1.24, 2.37)","1.74 (1.25, 2.44)",0.2,0,1
+FENFLUZOL,neurology,Echocardiogram abnormal,255,30.48,"9.02 (8.07, 10.07)","12.03 (10.37, 13.96)",2.84,1,1
+KINASETINIB,oncology,Palmar-plantar erythrodysaesthesia syndrome,455,47.79,"10.37 (9.66, 11.13)","19.66 (17.21, 22.45)",3.08,1,1
+KINASETINIB,oncology,Hypertension,507,107.0,"4.91 (4.62, 5.22)","9.79 (8.58, 11.17)",2.09,1,1
+NEUROFENIDE,neurology,Post lumbar puncture syndrome,311,32.8,"10.29 (9.35, 11.32)","15.37 (13.33, 17.73)",3.04,1,1
+NEUROFENIDE,neurology,Thrombocytopenia,165,56.09,"3.00 (2.60, 3.44)","3.46 (2.91, 4.10)",1.29,1,1
+PLATINEX,oncology,Peripheral sensory neuropathy,505,106.74,"4.91 (4.62, 5.23)","9.42 (8.28, 10.73)",2.09,1,1
+SODIRSEN,neurology,Myelitis,58,5.42,"11.82 (9.08, 15.40)","12.54 (9.48, 16.60)",2.87,1,1
+SODIRSEN,neurology,Papilloedema,258,74.68,"3.54 (3.18, 3.94)","4.52 (3.90, 5.22)",1.58,1,1
+SODIRSEN,neurology,Myalgia,38,22.56,"1.70 (1.24, 2.32)","1.73 (1.24, 2.39)",0.2,0,1
+SODIRSEN,neurology,Pneumonitis,47,32.88,"1.44 (1.08, 1.90)","1.46 (1.09, 1.96)",0.02,0,1

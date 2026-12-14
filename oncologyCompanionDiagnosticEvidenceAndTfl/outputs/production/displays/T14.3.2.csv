@@ -1,0 +1,14 @@
+Measure,Value
+Clinical performance population,863
+Not evaluable at 24 months (censored earlier),74
+True positive,58
+False positive,32
+False negative,105
+True negative,594
+"Clinical sensitivity, % (95% CI)","35.6 (28.6, 43.2)"
+"Clinical specificity, % (95% CI)","94.9 (92.9, 96.4)"
+"Positive predictive value, % (95% CI)","64.4 (54.2, 73.6)"
+"Negative predictive value, % (95% CI)","85.0 (82.1, 87.4)"
+"DFS hazard ratio, MRD positive vs negative (95% CI)","7.46 (5.71, 9.74)"
+"24-month DFS rate, MRD positive, % (95% CI)","35.6 (25.8, 45.4)"
+"24-month DFS rate, MRD negative, % (95% CI)","85.7 (82.9, 88.0)"

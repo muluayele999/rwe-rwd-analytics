@@ -1,0 +1,10 @@
+Statistic,Immunotherapy + chemotherapy,Placebo + chemotherapy
+Patients,92,91
+"DFS events, n (%)",58 (63.0%),82 (90.1%)
+  Recurrence,56,80
+  Death without recurrence,2,2
+Censored,34,9
+"Median, months (95% CI)","23.6 (18.1, 29.9)","13.6 (9.1, 18.1)"
+"Rate at 24 months, % (95% CI)","48.8 (37.7, 59.0)","35.6 (25.8, 45.4)"
+Stratified hazard ratio (95% CI),"0.56 (0.40, 0.79)",Reference
+Stratified log-rank p-value,0.0009,""

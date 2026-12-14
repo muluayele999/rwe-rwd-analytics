@@ -1,0 +1,310 @@
+---
+title: "Independent QC rerun of the TFL numbers (R)"
+output:
+  html_document:
+    toc: true
+---
+
+<!--
+qcIndependentRerun.Rmd
+
+Author: Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+
+What it does
+  Independent double programming of every TFL number, written from the SAP
+  (docs/statisticalAnalysisPlan.md), the analysis dataset specifications
+  (docs/analysisDatasetSpecifications.md) and the TFL number specifications
+  (docs/tflNumberSpecifications.md). It reads only the locked SDTM-style domains
+  and config/studyParameters.json. It does not source any production file in R/
+  and does not read the production analysis datasets. Base R is used for all
+  derivations, so the code path differs from the data.table production code.
+  Knitting runs the program block by block and keeps the output of every block
+  in the QC log.
+
+Expected inputs
+  data/lockedDatabase/<lockLabel>/DM.csv, SC.csv, DS.csv, LB.csv, RS.csv
+  config/studyParameters.json
+
+Expected outputs
+  outputs/qc/r/<tflId>.csv     one QC number table per TFL, same keys as production
+  outputs/qc/r/qcIndependentRerun.html (or .md when pandoc is not available)
+
+How to run (from the repository home folder)
+  Rscript qc/r/renderQcRerun.R
+-->
+
+```{r setup}
+library(survival)
+studyParameters <- jsonlite::fromJSON("config/studyParameters.json")
+cutoff <- as.Date(studyParameters$dataCutoffDate)
+monthDays <- studyParameters$monthLengthDays
+level <- studyParameters$confidenceLevel
+lockFolder <- file.path("data/lockedDatabase", studyParameters$lockLabel)
+readDomain <- function(name) read.csv(file.path(lockFolder, paste0(name, ".csv")), stringsAsFactors = FALSE,
+                                      na.strings = c("", "NA"))
+dm <- readDomain("DM"); sc <- readDomain("SC"); ds <- readDomain("DS"); lb <- readDomain("LB"); rs <- readDomain("RS")
+qcFolder <- "outputs/qc/r"
+dir.create(qcFolder, recursive = TRUE, showWarnings = FALSE)
+qcRows <- function(tflId, rowKey, columnKey, value, valueText = NA_character_) {
+  data.frame(tflId = tflId, rowKey = rowKey, columnKey = columnKey, value = as.numeric(value),
+             valueText = valueText, stringsAsFactors = FALSE)
+}
+writeQc <- function(tflId, frame) write.csv(frame, file.path(qcFolder, paste0(tflId, ".csv")), row.names = FALSE, na = "")
+sapply(list(DM = dm, SC = sc, DS = ds, LB = lb, RS = rs), nrow)
+```
+
+## Subject-level derivations (ADSL specification)
+
+```{r subjectLevel}
+subjects <- dm[, c("USUBJID", "AGE", "SEX", "ARMCD", "STRATUM", "RFSTDTC", "DTHDTC")]
+subjects$startDate <- as.Date(subjects$RFSTDTC)
+subjects$deathDate <- as.Date(subjects$DTHDTC)
+for (code in c("STAGE", "HISTOL", "PDL1", "SMOKSTAT")) {
+  part <- sc[sc$SCTESTCD == code, c("USUBJID", "SCORRES")]
+  names(part)[2] <- code
+  subjects <- merge(subjects, part, by = "USUBJID", all.x = TRUE)
+}
+landmarkInv <- lb[lb$VISIT == "POST-SURGERY LANDMARK" & lb$LBTESTCD == "CTDNAINV", c("USUBJID", "LBORRES", "LBSTRESN")]
+names(landmarkInv) <- c("USUBJID", "INVLAND", "MTMLAND")
+landmarkCmp <- lb[lb$VISIT == "POST-SURGERY LANDMARK" & lb$LBTESTCD == "CTDNACMP", c("USUBJID", "LBORRES")]
+names(landmarkCmp) <- c("USUBJID", "CMPLAND")
+subjects <- merge(merge(subjects, landmarkInv, by = "USUBJID", all.x = TRUE), landmarkCmp, by = "USUBJID", all.x = TRUE)
+endStatus <- ds[ds$DSDECOD %in% c("DEATH", "LOST TO FOLLOW-UP", "ONGOING AT DATA CUTOFF"), c("USUBJID", "DSDECOD")]
+names(endStatus)[2] <- "EOSSTT"
+subjects <- merge(subjects, endStatus, by = "USUBJID", all.x = TRUE)
+contacts <- rbind(data.frame(USUBJID = rs$USUBJID, d = as.Date(rs$RSDTC)),
+                  data.frame(USUBJID = lb$USUBJID, d = as.Date(lb$LBDTC)),
+                  data.frame(USUBJID = ds$USUBJID[ds$DSDECOD != "DEATH"], d = as.Date(ds$DSSTDTC[ds$DSDECOD != "DEATH"])))
+lastContact <- aggregate(d ~ USUBJID, data = contacts, FUN = max)
+names(lastContact)[2] <- "lastContact"
+subjects <- merge(subjects, lastContact, by = "USUBJID", all.x = TRUE)
+subjects$lastAlive <- as.Date(ifelse(is.na(subjects$deathDate), subjects$lastContact, subjects$deathDate), origin = "1970-01-01")
+subjects$cohort <- ifelse(subjects$ARMCD %in% c("IO", "PBO"), "RANDOMIZED", ifelse(subjects$ARMCD == "SURV", "SURVEILLANCE", "SCREEN FAILURE"))
+subjects$itt <- subjects$cohort == "RANDOMIZED"
+subjects$concordance <- subjects$INVLAND %in% c("POSITIVE", "NEGATIVE") & subjects$CMPLAND %in% c("POSITIVE", "NEGATIVE")
+subjects$performance <- subjects$INVLAND %in% c("POSITIVE", "NEGATIVE") & subjects$ARMCD %in% c("PBO", "SURV")
+subjects$stageGroup <- ifelse(subjects$STAGE == "II", "Stage II", "Stage III")
+subjects$pdl1Group <- ifelse(subjects$PDL1 == "<1%", "PD-L1 <1%", "PD-L1 >=1%")
+table(subjects$cohort, subjects$ARMCD)
+```
+
+## Time-to-event derivations (ADTTE specification)
+
+```{r timeToEvent}
+enrolled <- subjects[subjects$cohort != "SCREEN FAILURE", ]
+recurrenceScans <- rs[rs$RSORRES == "RECURRENCE", ]
+firstRecurrence <- aggregate(as.Date(RSDTC) ~ USUBJID, data = recurrenceScans, FUN = min)
+names(firstRecurrence)[2] <- "recurrenceDate"
+cleanScans <- rs[rs$RSORRES == "NO RECURRENCE", ]
+lastClean <- aggregate(as.Date(RSDTC) ~ USUBJID, data = cleanScans, FUN = max)
+names(lastClean)[2] <- "lastCleanScan"
+tte <- merge(merge(enrolled, firstRecurrence, by = "USUBJID", all.x = TRUE), lastClean, by = "USUBJID", all.x = TRUE)
+tte$recurrenceDate <- as.Date(tte$recurrenceDate, origin = "1970-01-01")
+tte$lastCleanScan <- as.Date(tte$lastCleanScan, origin = "1970-01-01")
+firstEvent <- pmin(tte$recurrenceDate, tte$deathDate, na.rm = TRUE)
+tte$dfsEvent <- as.integer(!is.na(firstEvent))
+dfsDate <- ifelse(tte$dfsEvent == 1, firstEvent, ifelse(is.na(tte$lastCleanScan), tte$startDate, tte$lastCleanScan))
+tte$dfsMonths <- (dfsDate - as.numeric(tte$startDate) + 1) / monthDays
+tte$dfsType <- ifelse(tte$dfsEvent == 0, "CENSORED",
+                      ifelse(!is.na(tte$recurrenceDate) & tte$recurrenceDate == firstEvent, "RECURRENCE", "DEATH WITHOUT RECURRENCE"))
+tte$osEvent <- as.integer(!is.na(tte$deathDate))
+osDate <- ifelse(tte$osEvent == 1, tte$deathDate, tte$lastAlive)
+tte$osMonths <- (osDate - as.numeric(tte$startDate) + 1) / monthDays
+table(tte$cohort, tte$dfsType)
+```
+
+## T14.1.1 Patient disposition
+
+```{r disposition}
+columnOf <- function(armcd) ifelse(armcd == "IO", "IO", ifelse(armcd == "PBO", "PBO", "SURV"))
+rows <- rbind(qcRows("T14.1.1", "screened", "TOTAL", nrow(subjects)),
+              qcRows("T14.1.1", "landmarkNotEvaluable", "TOTAL", sum(subjects$cohort == "SCREEN FAILURE")),
+              qcRows("T14.1.1", "landmarkPositive", "TOTAL", sum(subjects$INVLAND == "POSITIVE")),
+              qcRows("T14.1.1", "landmarkNegative", "TOTAL", sum(subjects$INVLAND == "NEGATIVE")))
+enrolledCounts <- table(columnOf(enrolled$ARMCD))
+rows <- rbind(rows, qcRows("T14.1.1", "enrolled", names(enrolledCounts), as.vector(enrolledCounts)))
+statusCounts <- as.data.frame(table(column = columnOf(enrolled$ARMCD), status = enrolled$EOSSTT), stringsAsFactors = FALSE)
+statusCounts <- statusCounts[statusCounts$Freq > 0, ]
+rows <- rbind(rows, qcRows("T14.1.1", paste0("status:", statusCounts$status), statusCounts$column, statusCounts$Freq))
+writeQc("T14.1.1", rows)
+rows
+```
+
+## T14.1.2 Demographics and baseline characteristics
+
+```{r demographics}
+itt <- subjects[subjects$itt, ]
+groups <- list(IO = itt[itt$ARMCD == "IO", ], PBO = itt[itt$ARMCD == "PBO", ], TOTAL = itt)
+rows <- NULL
+for (column in names(groups)) {
+  group <- groups[[column]]
+  rows <- rbind(rows, qcRows("T14.1.2", c("N", "ageMedian", "ageMinimum", "ageMaximum"), column,
+                             c(nrow(group), median(group$AGE), min(group$AGE), max(group$AGE))))
+  for (variable in c("SEX", "STAGE", "HISTOL", "PDL1", "SMOKSTAT")) {
+    counts <- table(group[[variable]])
+    rows <- rbind(rows, qcRows("T14.1.2", paste0(variable, ":", names(counts)), column, as.vector(counts)))
+  }
+}
+writeQc("T14.1.2", rows)
+head(rows, 12)
+```
+
+## T14.2.1 and T14.2.3 Survival by arm
+
+```{r survivalByArm}
+survivalNumbers <- function(tflId, months, event, extraTypes) {
+  data <- data.frame(months = months, event = event, arm = tte$ARMCD, stratum = tte$STRATUM, type = tte$dfsType)[tte$itt, ]
+  rows <- NULL
+  for (arm in c("IO", "PBO")) {
+    armData <- data[data$arm == arm, ]
+    fit <- survfit(Surv(months, event) ~ 1, data = armData, conf.type = "log-log", conf.int = level)
+    medianRow <- summary(fit)$table
+    at24 <- summary(fit, times = studyParameters$survivalRateMonths, extend = TRUE)
+    rows <- rbind(rows, qcRows(tflId, c("N", "events", "censored"), arm,
+                               c(nrow(armData), sum(armData$event), sum(armData$event == 0))))
+    if (extraTypes) {
+      rows <- rbind(rows, qcRows(tflId, c("eventsRecurrence", "eventsDeathWithoutRecurrence"), arm,
+                                 c(sum(armData$type == "RECURRENCE"), sum(armData$type == "DEATH WITHOUT RECURRENCE"))))
+    }
+    rows <- rbind(rows, qcRows(tflId, c("median", "medianLower", "medianUpper", "rate", "rateLower", "rateUpper"), arm,
+                               c(medianRow[["median"]], medianRow[[paste0(level, "LCL")]], medianRow[[paste0(level, "UCL")]],
+                                 at24$surv, at24$lower, at24$upper)))
+  }
+  data$ioIndicator <- as.numeric(data$arm == "IO")
+  model <- coxph(Surv(months, event) ~ ioIndicator + strata(stratum), data = data, ties = "efron")
+  estimate <- summary(model, conf.int = level)
+  logRank <- survdiff(Surv(months, event) ~ ioIndicator + strata(stratum), data = data)
+  rbind(rows, qcRows(tflId, "stratifiedComparison",
+                     c("hazardRatio", "hazardRatioLower", "hazardRatioUpper", "waldP", "logRankP"),
+                     c(estimate$conf.int[1, "exp(coef)"], estimate$conf.int[1, 3], estimate$conf.int[1, 4],
+                       estimate$coefficients[1, "Pr(>|z|)"], 1 - pchisq(logRank$chisq, 1))))
+}
+dfsRows <- survivalNumbers("T14.2.1", tte$dfsMonths, tte$dfsEvent, TRUE)
+osRows <- survivalNumbers("T14.2.3", tte$osMonths, tte$osEvent, FALSE)
+writeQc("T14.2.1", dfsRows)
+writeQc("T14.2.3", osRows)
+dfsRows[dfsRows$rowKey == "stratifiedComparison", ]
+```
+
+## T14.2.2 DFS subgroups
+
+```{r subgroups}
+ittTte <- tte[tte$itt, ]
+ittTte$ageGroup <- ifelse(ittTte$AGE < 65, "Age <65", "Age >=65")
+subgroupVariables <- c(STAGEGR = "stageGroup", PDL1GR = "pdl1Group", HISTOL = "HISTOL", SEX = "SEX", AGEGR = "ageGroup")
+rows <- NULL
+for (key in names(subgroupVariables)) {
+  values <- ittTte[[subgroupVariables[[key]]]]
+  for (level_value in sort(unique(values))) {
+    subset <- ittTte[values == level_value, ]
+    rowKey <- paste0(key, ":", level_value)
+    rows <- rbind(rows, qcRows("T14.2.2", rowKey, c("nIO", "nPBO", "events"),
+                               c(sum(subset$ARMCD == "IO"), sum(subset$ARMCD == "PBO"), sum(subset$dfsEvent))))
+    eventsByArm <- c(sum(subset$dfsEvent[subset$ARMCD == "IO"]), sum(subset$dfsEvent[subset$ARMCD == "PBO"]))
+    if (nrow(subset) >= studyParameters$minimumSubgroupSize && all(eventsByArm >= 1)) {
+      subset$ioIndicator <- as.numeric(subset$ARMCD == "IO")
+      fit <- summary(coxph(Surv(dfsMonths, dfsEvent) ~ ioIndicator, data = subset, ties = "efron"), conf.int = level)
+      rows <- rbind(rows, qcRows("T14.2.2", rowKey, c("hazardRatio", "hazardRatioLower", "hazardRatioUpper"),
+                                 fit$conf.int[1, c(1, 3, 4)]))
+    }
+  }
+}
+writeQc("T14.2.2", rows)
+rows[rows$columnKey == "hazardRatio", ]
+```
+
+## T14.3.1 Landmark concordance
+
+```{r concordance}
+both <- subjects[subjects$concordance, ]
+crossTable <- table(factor(both$INVLAND, levels = c("POSITIVE", "NEGATIVE")), factor(both$CMPLAND, levels = c("POSITIVE", "NEGATIVE")))
+scoreInterval <- function(x, n) {
+  test <- prop.test(x, n, conf.level = level, correct = FALSE)
+  c(estimate = x / n, lower = test$conf.int[1], upper = test$conf.int[2])
+}
+n <- sum(crossTable)
+observed <- sum(diag(crossTable)) / n
+chance <- sum(rowSums(crossTable) * colSums(crossTable)) / n^2
+kappaValue <- (observed - chance) / (1 - chance)
+kappaSe <- sqrt(observed * (1 - observed) / (n * (1 - chance)^2))
+z <- qnorm(1 - (1 - level) / 2)
+rows <- rbind(
+  qcRows("T14.3.1", "counts", c("bothPositive", "investigationalOnlyPositive", "comparatorOnlyPositive", "bothNegative", "total"),
+         c(crossTable[1, 1], crossTable[1, 2], crossTable[2, 1], crossTable[2, 2], n)),
+  qcRows("T14.3.1", "positivePercentAgreement", c("estimate", "lower", "upper"), scoreInterval(crossTable[1, 1], sum(crossTable[, 1]))),
+  qcRows("T14.3.1", "negativePercentAgreement", c("estimate", "lower", "upper"), scoreInterval(crossTable[2, 2], sum(crossTable[, 2]))),
+  qcRows("T14.3.1", "overallPercentAgreement", c("estimate", "lower", "upper"), scoreInterval(sum(diag(crossTable)), n)),
+  qcRows("T14.3.1", "kappa", c("estimate", "lower", "upper"), c(kappaValue, kappaValue - z * kappaSe, kappaValue + z * kappaSe)))
+writeQc("T14.3.1", rows)
+crossTable
+```
+
+## T14.3.2 Clinical performance
+
+```{r clinicalPerformance}
+performance <- tte[tte$performance, ]
+horizon <- studyParameters$landmarkRecurrenceMonths
+status <- ifelse(performance$dfsEvent == 1 & performance$dfsMonths <= horizon, "event",
+                 ifelse(performance$dfsMonths >= horizon, "noEvent", "notEvaluable"))
+evaluable <- status != "notEvaluable"
+positive <- performance$INVLAND == "POSITIVE"
+tp <- sum(positive & status == "event"); fp <- sum(positive & status == "noEvent")
+fn <- sum(!positive & status == "event"); tn <- sum(!positive & status == "noEvent")
+performance$positive <- as.numeric(positive)
+hr <- summary(coxph(Surv(dfsMonths, dfsEvent) ~ positive, data = performance, ties = "efron"), conf.int = level)$conf.int[1, c(1, 3, 4)]
+rateFor <- function(rowsSelected) {
+  fit <- summary(survfit(Surv(dfsMonths, dfsEvent) ~ 1, data = performance[rowsSelected, ], conf.type = "log-log", conf.int = level),
+                 times = horizon, extend = TRUE)
+  c(fit$surv, fit$lower, fit$upper)
+}
+rows <- rbind(
+  qcRows("T14.3.2", "counts", c("population", "notEvaluable", "truePositive", "falsePositive", "falseNegative", "trueNegative"),
+         c(nrow(performance), sum(!evaluable), tp, fp, fn, tn)),
+  qcRows("T14.3.2", "clinicalSensitivity", c("estimate", "lower", "upper"), scoreInterval(tp, tp + fn)),
+  qcRows("T14.3.2", "clinicalSpecificity", c("estimate", "lower", "upper"), scoreInterval(tn, tn + fp)),
+  qcRows("T14.3.2", "positivePredictiveValue", c("estimate", "lower", "upper"), scoreInterval(tp, tp + fp)),
+  qcRows("T14.3.2", "negativePredictiveValue", c("estimate", "lower", "upper"), scoreInterval(tn, tn + fn)),
+  qcRows("T14.3.2", "dfsHazardRatioPositiveVsNegative", c("hazardRatio", "hazardRatioLower", "hazardRatioUpper"), hr),
+  qcRows("T14.3.2", "dfsRateAt24MonthsPositive", c("rate", "rateLower", "rateUpper"), rateFor(positive)),
+  qcRows("T14.3.2", "dfsRateAt24MonthsNegative", c("rate", "rateLower", "rateUpper"), rateFor(!positive)))
+writeQc("T14.3.2", rows)
+c(tp = tp, fp = fp, fn = fn, tn = tn)
+```
+
+## T14.3.3 Molecular lead time
+
+```{r leadTime}
+recurred <- tte[tte$dfsType == "RECURRENCE", c("USUBJID", "recurrenceDate")]
+surveillanceTests <- lb[lb$LBTESTCD == "CTDNAINV" & lb$VISIT != "POST-SURGERY LANDMARK", c("USUBJID", "LBDTC", "LBORRES")]
+surveillanceTests$testDate <- as.Date(surveillanceTests$LBDTC)
+joined <- merge(recurred, surveillanceTests, by = "USUBJID")
+joined <- joined[joined$testDate <= joined$recurrenceDate, ]
+positives <- joined[joined$LBORRES == "POSITIVE", ]
+firstPositive <- aggregate(testDate ~ USUBJID + recurrenceDate, data = positives, FUN = min)
+lead <- as.numeric(firstPositive$recurrenceDate - firstPositive$testDate) / monthDays
+rows <- qcRows("T14.3.3", "leadTime",
+               c("recurrences", "recurrencesWithSurveillanceTest", "molecularBeforeRadiological", "median", "q1", "q3", "minimum", "maximum"),
+               c(nrow(recurred), length(unique(joined$USUBJID)), nrow(firstPositive), median(lead),
+                 quantile(lead, 0.25, names = FALSE), quantile(lead, 0.75, names = FALSE), min(lead), max(lead)))
+writeQc("T14.3.3", rows)
+rows
+```
+
+## L16.2.1 Discordant landmark listing
+
+```{r discordantListing}
+discordant <- subjects[subjects$concordance & subjects$INVLAND != subjects$CMPLAND, ]
+dfsStatus <- tte$dfsType[match(discordant$USUBJID, tte$USUBJID)]
+discordant$DFSSTATUS <- ifelse(is.na(dfsStatus), "NOT ENROLLED", dfsStatus)
+rows <- NULL
+for (field in c("INVLAND", "CMPLAND", "MTMLAND", "COHORT", "DFSSTATUS")) {
+  values <- if (field == "COHORT") discordant$cohort else discordant[[field]]
+  rows <- rbind(rows, qcRows("L16.2.1", discordant$USUBJID, field, NA, as.character(values)))
+}
+writeQc("L16.2.1", rows)
+nrow(discordant)
+```
+
+```{r sessionInformation}
+sessionInfo()
+```

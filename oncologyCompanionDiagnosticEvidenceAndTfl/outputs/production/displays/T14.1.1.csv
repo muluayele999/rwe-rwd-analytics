@@ -1,0 +1,9 @@
+Category,Total,Immunotherapy + chemotherapy,Placebo + chemotherapy,Surveillance (MRD-negative)
+Screened,1000,"","",""
+Landmark MRD not evaluable (screen failure),45,"","",""
+Landmark MRD positive,183,"","",""
+Landmark MRD negative,772,"","",""
+Randomized or enrolled,"",92,91,772
+  ONGOING AT DATA CUTOFF,"",40,31,516
+  LOST TO FOLLOW-UP,"",19,8,146
+  DEATH,"",33,52,110

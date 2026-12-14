@@ -1,0 +1,10 @@
+tflId,title,productionProgram,rQc,pythonQc,qcOutcome,comparedAt,productionProgrammer,qcProgrammer,leadStatistician,signedOffOn
+L16.2.1,Patients with discordant landmark assay results,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,NOT IN SCOPE,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.1.1,Patient disposition,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.1.2,Demographics and baseline characteristics by arm,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.2.1,Disease-free survival by arm,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.2.2,Disease-free survival hazard ratio by subgroup,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.2.3,Overall survival by arm,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.3.1,Landmark concordance of the investigational and comparator assays,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.3.2,Clinical performance of landmark MRD status for recurrence within 24 months,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""
+T14.3.3,Molecular lead time before radiological recurrence,stage04_productionTfls/produceTflNumbersAndDisplays.R,PASS,PASS,QC PASSED,2026-12-13 23:53:40,"","","",""

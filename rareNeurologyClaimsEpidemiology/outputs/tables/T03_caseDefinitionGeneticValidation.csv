@@ -1,0 +1,9 @@
+Phenotype,Case definition,Cases with a genetic test,Test positive,"PPV %, (95% CI)"
+Amyotrophic lateral sclerosis,Primary,11,<11,suppressed
+Amyotrophic lateral sclerosis,Sensitivity (one code),37,<11,suppressed
+Dravet syndrome,Primary,42,41,"97.6 (87.4, 99.9)"
+Dravet syndrome,Sensitivity (one code),67,42,"62.7 (50.0, 74.2)"
+Friedreich ataxia,Primary,21,18,"85.7 (63.7, 97.0)"
+Friedreich ataxia,Sensitivity (one code),38,21,"55.3 (38.3, 71.4)"
+Spinal muscular atrophy,Primary,48,45,"93.8 (82.8, 98.7)"
+Spinal muscular atrophy,Sensitivity (one code),71,46,"64.8 (52.5, 75.8)"
