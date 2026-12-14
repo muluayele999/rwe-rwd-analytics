@@ -1,2 +1,3 @@
-outputs/** linguist-generated=true
+**/outputs/** linguist-generated=true
 *.html linguist-generated=true
+*.html linguist-detectable=false
