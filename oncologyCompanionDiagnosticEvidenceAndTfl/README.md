@@ -186,4 +186,4 @@ Synthetic data; the figures show what the chain reports, not a real effect.
 
 ## License
 
-Copyright (c) 2026 Mulu Ayele, HealthMed Precision AI. All rights reserved. The code is published for viewing and evaluation only; any other use needs written permission. See `LICENSE`.
+Copyright (c) 2026 Mulu Ayele, HealthMed Precision AI LLC. All rights reserved. The code is published for viewing and evaluation only; any other use needs written permission. See `LICENSE`.

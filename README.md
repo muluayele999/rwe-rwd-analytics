@@ -1,8 +1,8 @@
 # RWE and RWD Analytics
 
-Real-world evidence and regulatory analytics portfolio by HealthMed Precision AI.
+Real-world evidence and regulatory analytics portfolio by HealthMed Precision AI LLC.
 
-**Author:** Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track
+**Author:** Mulu Ayele, PhD - Statistical Genetics/Genomics; MSc Computer Science, AI/ML track. HealthMed Precision AI LLC, https://healthmedprecisionai.com. Contact: muluayele@gmail.com.
 
 Four projects, each a complete, runnable pipeline with its own README, documentation, tests and delivered outputs. Together they cover the evidence chain from the regulatory and real-world side: who the patients are and how they are treated, how treatments compare outside trials, how a companion diagnostic and its trial results are reported under a regulated QC process, and what spontaneous safety reports and public registries show after approval.
 
@@ -79,46 +79,10 @@ Return to the repository home folder with `cd ..` before running the next projec
 
 Generated data are written to each project's `data/` folder and are not kept under version control; every pipeline rebuilds them from its fixed seed.
 
-## Publishing to GitHub
+## Related repository
 
-These steps publish this folder to an empty GitHub repository created without a README, .gitignore or license. Run them from this repository's home folder.
-
-1. Set your git identity once per computer, if `git config --global user.name` prints nothing:
-
-```bash
-git config --global user.name "Mulu Ayele"
-git config --global user.email "you@example.com"
-```
-
-2. Create the local repository and check what will be committed:
-
-```bash
-git init
-git add .
-git status
-```
-
-`git status` should list the four project folders, `README.md`, `LICENSE` and `.gitignore`, and no `data/` folders.
-
-3. Commit and push:
-
-```bash
-git commit -m "Publish RWE and RWD analytics portfolio"
-git branch -M main
-git remote add origin https://github.com/muluayele999/rwe-rwd-analytics.git
-git push -u origin main
-```
-
-If git asks for a password, GitHub needs a personal access token in its place (GitHub, Settings, Developer settings, Personal access tokens), unless a credential manager or GitHub Desktop is already signed in.
-
-4. To publish later changes:
-
-```bash
-git add .
-git commit -m "Describe the change"
-git push
-```
+The claims, enrollment and cost data handled here at patient level also need a governed meaning at enterprise level: which table holds eligibility, which definition of a measure is current, which data product exposes personal data. That semantic layer and metadata knowledge graph, with domain packs for pharma, insurance (policy, claims and dental benefits) and lending, is at https://github.com/muluayele999/ontology-knowledge-graph-agents.
 
 ## License
 
-Copyright (c) 2026 Mulu Ayele, HealthMed Precision AI. All rights reserved. The code is published for viewing and evaluation only; any other use needs written permission. See `LICENSE`.
+Copyright (c) 2026 Mulu Ayele, HealthMed Precision AI LLC. All rights reserved. The code is published for viewing and evaluation only; any other use needs written permission. See `LICENSE`.
